@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Modal Task A/B</title>
+    <style>
+        body{font-family:Arial,sans-serif;background:#f4f6f9;padding:40px}
+        .wrap{max-width:900px;margin:auto}
+        .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+        .title{font-size:20px;font-weight:700}
+        .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+        .card{background:#fff;border-radius:12px;box-shadow:0 8px 20px rgba(0,0,0,.06);padding:16px}
+        .row{display:flex;justify-content:space-between;gap:10px;align-items:center}
+        .name{font-weight:700}
+        .meta{color:#6b7280;font-size:13px;margin-top:4px}
+        .btns{display:flex;gap:8px}
+        button{border:0;border-radius:10px;padding:8px 12px;cursor:pointer}
+        .btn-view{background:#2563eb;color:#fff}
+        .btn-del{background:#ef4444;color:#fff}
+        .btn-ghost{background:#111827;color:#fff}
+        .muted{color:#6b7280;font-size:13px}
+
+        .backdrop{
+            position:fixed;inset:0;background:rgba(0,0,0,.55);
+            display:none;align-items:center;justify-content:center;padding:18px
+        }
+        .modal{
+            width:min(520px,100%);background:#fff;border-radius:14px;
+            box-shadow:0 18px 60px rgba(0,0,0,.25);overflow:hidden
+        }
+        .modal-head{padding:14px 16px;border-bottom:1px solid #e5e7eb;display:flex;justify-content:space-between;align-items:center}
+        .modal-title{font-weight:800}
+        .modal-body{padding:16px}
+        .modal-actions{padding:14px 16px;border-top:1px solid #e5e7eb;display:flex;justify-content:flex-end;gap:10px}
+        .x{background:#f3f4f6;border-radius:10px;padding:8px 10px;cursor:pointer}
+        .pill{display:inline-block;background:#f3f4f6;border-radius:999px;padding:4px 10px;font-size:12px}
+    </style>
+</head>
+<body>
+<div class="wrap">
+    <div class="top">
+        <div class="title">Products</div>
+        <div class="muted">Task: View / Delete via Modal (data from array)</div>
+    </div>
+
+    <div  id="cards" class="grid">
+        </div>
+</div>
+<div id="backdrop" class="backdrop">
+    <div class="modal">
+        <div class="modal-head">
+            <div id="modalTitle" class="modal-title">Modal</div>
+            <div id="modalClose" class="x">✕</div>
+        </div>
+        <div id="modalBody" class="modal-body"></div>
+        <div id="modalActions" class="modal-actions"></div>
+    </div>
+</div>
+<script src="script.js"></script>
+ </body>
+</html>
